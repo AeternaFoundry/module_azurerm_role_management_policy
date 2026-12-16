@@ -182,7 +182,7 @@ EOT
         v.eligible_assignment_rules == null || (v.eligible_assignment_rules.expire_after == null || (contains(["P15D", "P30D", "P90D", "P180D", "P365D"], v.eligible_assignment_rules.expire_after)))
       )
     ])
-    error_message = "must be one of: P15D, P30D, P90D, P180D, P365D"
+    error_message = "must be one of: \"P15D\", \"P30D\", \"P90D\", \"P180D\", \"P365D\""
   }
   validation {
     condition = alltrue([
@@ -190,7 +190,7 @@ EOT
         v.active_assignment_rules == null || (v.active_assignment_rules.expire_after == null || (contains(["P15D", "P30D", "P90D", "P180D", "P365D"], v.active_assignment_rules.expire_after)))
       )
     ])
-    error_message = "must be one of: P15D, P30D, P90D, P180D, P365D"
+    error_message = "must be one of: \"P15D\", \"P30D\", \"P90D\", \"P180D\", \"P365D\""
   }
   validation {
     condition = alltrue([
@@ -198,7 +198,7 @@ EOT
         v.activation_rules == null || (v.activation_rules.maximum_duration == null || (contains(["PT30M", "PT1H", "PT1H30M", "PT2H", "PT2H30M", "PT3H", "PT3H30M", "PT4H", "PT4H30M", "PT5H", "PT5H30M", "PT6H", "PT6H30M", "PT7H", "PT7H30M", "PT8H", "PT8H30M", "PT9H", "PT9H30M", "PT10H", "PT10H30M", "PT11H", "PT11H30M", "PT12H", "PT12H30M", "PT13H", "PT13H30M", "PT14H", "PT14H30M", "PT15H", "PT15H30M", "PT16H", "PT16H30M", "PT17H", "PT17H30M", "PT18H", "PT18H30M", "PT19H", "PT19H30M", "PT20H", "PT20H30M", "PT21H", "PT21H30M", "PT22H", "PT22H30M", "PT23H", "PT23H30M", "P1D"], v.activation_rules.maximum_duration)))
       )
     ])
-    error_message = "must be one of: PT30M, PT1H, PT1H30M, PT2H, PT2H30M, PT3H, PT3H30M, PT4H, PT4H30M, PT5H, PT5H30M, PT6H, PT6H30M, PT7H, PT7H30M, PT8H, PT8H30M, PT9H, PT9H30M, PT10H, PT10H30M, PT11H, PT11H30M, PT12H, PT12H30M, PT13H, PT13H30M, PT14H, PT14H30M, PT15H, PT15H30M, PT16H, PT16H30M, PT17H, PT17H30M, PT18H, PT18H30M, PT19H, PT19H30M, PT20H, PT20H30M, PT21H, PT21H30M, PT22H, PT22H30M, PT23H, PT23H30M, P1D"
+    error_message = "must be one of: \"PT30M\", \"PT1H\", \"PT1H30M\", \"PT2H\", \"PT2H30M\", \"PT3H\", \"PT3H30M\", \"PT4H\", \"PT4H30M\", \"PT5H\", \"PT5H30M\", \"PT6H\", \"PT6H30M\", \"PT7H\", \"PT7H30M\", \"PT8H\", \"PT8H30M\", \"PT9H\", \"PT9H30M\", \"PT10H\", \"PT10H30M\", \"PT11H\", \"PT11H30M\", \"PT12H\", \"PT12H30M\", \"PT13H\", \"PT13H30M\", \"PT14H\", \"PT14H30M\", \"PT15H\", \"PT15H30M\", \"PT16H\", \"PT16H30M\", \"PT17H\", \"PT17H30M\", \"PT18H\", \"PT18H30M\", \"PT19H\", \"PT19H30M\", \"PT20H\", \"PT20H30M\", \"PT21H\", \"PT21H30M\", \"PT22H\", \"PT22H30M\", \"PT23H\", \"PT23H30M\", \"P1D\""
   }
   validation {
     condition = alltrue([
@@ -214,7 +214,7 @@ EOT
         v.activation_rules == null || (v.activation_rules.approval_stage == null || (alltrue([for item in v.activation_rules.approval_stage.primary_approver : (contains(["User", "Group"], item.type))])))
       )
     ])
-    error_message = "must be one of: User, Group"
+    error_message = "must be one of: \"User\", \"Group\""
   }
   validation {
     condition = alltrue([
